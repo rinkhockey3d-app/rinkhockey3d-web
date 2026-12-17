@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Rink Hockey 3D: hockey patines en 3D para móvil. Apúntate a la beta cerrada para Android.">
+<meta property="og:title" content="Rink Hockey 3D · Beta cerrada"><meta property="og:description" content="Hockey patines en 3D para tu móvil. Apúntate a la beta gratuita para Android.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://rinkhockey3d.com/"><meta property="og:image" content="https://rinkhockey3d.com/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0a1a33">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Rink Hockey 3D beta</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Concepto: pista de noche. Azul profundo con luz naranja de marcador; titulares condensados tipo cartel de pabellón. Un único aspecto oscuro, elegido a propósito. */
+:root{
+  --bg:#0a1a33; --bg2:#10264a; --card:#132d57; --fg:#f4f1ea; --mute:#a9b8d0; --line:#27406b;
+  --accent:#ff7a1a; --accent-fg:#1a0e00; --ok:#5fd18a;
+  --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif; --body:"Barlow",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.55 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+a{color:inherit}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px}
+.logo{font:800 26px/1 var(--display);letter-spacing:.06em;text-transform:uppercase}
+.logo b{color:var(--accent);font-weight:800}
+.lang{display:flex;gap:4px;flex-wrap:wrap}
+.lang button{font:600 14px var(--body);background:none;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.btn{display:inline-block;font:700 20px/1 var(--display);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;background:var(--accent);color:var(--accent-fg);padding:16px 26px;border-radius:8px;border:0;cursor:pointer}
+.btn[aria-disabled="true"]{background:var(--line);color:var(--mute);cursor:default}
+.btn:focus-visible,.lang button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hero{padding-block:clamp(28px,7vw,84px) clamp(32px,6vw,72px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px;align-items:center}
+.eyebrow{font:600 14px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font:800 clamp(46px,9vw,92px)/.95 var(--display);text-transform:uppercase;margin:10px 0 18px;text-wrap:balance}
+.lead{color:var(--mute);font-size:19px;max-width:34em;margin:0 0 26px}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+.rink{width:100%;aspect-ratio:5/3;max-width:100%;border:2px solid var(--line);border-radius:14px;background:var(--bg2)}
+section{padding-block:clamp(28px,5vw,56px);border-top:1px solid var(--line)}
+h2{font:700 clamp(30px,5vw,46px)/1 var(--display);text-transform:uppercase;margin:0 0 22px;text-wrap:balance}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+.card h3{font:700 24px/1.05 var(--display);text-transform:uppercase;margin:0 0 8px}
+.card p{margin:0;color:var(--mute);font-size:16px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.steps li::before{content:counter(s);font:800 28px/1 var(--display);background:var(--accent);color:var(--accent-fg);border-radius:8px;width:44px;height:44px;display:grid;place-items:center}
+.steps strong{display:block;font:700 22px/1.1 var(--display);text-transform:uppercase;margin-bottom:4px}
+.steps span{color:var(--mute)}
+.cta2{text-align:center}
+.cta2 p{color:var(--mute);margin:0 0 20px}
+footer{border-top:1px solid var(--line);padding-block:28px 40px;color:var(--mute);font-size:14px;display:grid;gap:8px}
+@media (max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.btn{width:100%;text-align:center}}
+@media (prefers-reduced-motion:no-preference){.btn{transition:transform .15s}.btn:hover{transform:translateY(-2px)}}
+</style></head><body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="logo">Rink <b>Hockey</b> 3D</div>
+    <div class="lang" role="group" aria-label="Idioma" id="lang">
+      <button data-l="ca">CA</button><button data-l="es">ES</button><button data-l="pt">PT</button><button data-l="en">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <div class="eyebrow" data-t="eyebrow"></div>
+        <h1 data-t="h1"></h1>
+        <p class="lead" data-t="lead"></p>
+        <a class="btn join" href="#beta" data-t="cta"></a>
+        <div class="note" data-t="note"></div>
+      </div>
+      <svg class="rink" viewBox="0 0 500 300" role="img" aria-label="Pista de hockey patines">
+        <rect x="10" y="10" width="480" height="280" rx="46" fill="#10264a" stroke="#4a6aa0" stroke-width="3"/>
+        <line x1="250" y1="10" x2="250" y2="290" stroke="#4a6aa0" stroke-width="3"/>
+        <circle cx="250" cy="150" r="42" fill="none" stroke="#4a6aa0" stroke-width="3"/>
+        <path d="M10 95 H70 a30 30 0 0 1 0 110 H10" fill="none" stroke="#4a6aa0" stroke-width="3"/>
+        <path d="M490 95 H430 a30 30 0 0 0 0 110 H490" fill="none" stroke="#4a6aa0" stroke-width="3"/>
+        <path d="M120 230 C 180 120, 260 210, 340 110" fill="none" stroke="#ff7a1a" stroke-width="4" stroke-dasharray="10 9" stroke-linecap="round"/>
+        <circle cx="340" cy="110" r="7" fill="#f4f1ea"/>
+        <g fill="#ff7a1a"><polygon points="170,168 160,190 180,190"/><polygon points="230,176 220,198 240,198"/><polygon points="290,150 280,172 300,172"/></g>
+      </svg>
+    </div>
+
+    <section>
+      <h2 data-t="h_what"></h2>
+      <div class="grid">
+        <div class="card"><h3 data-t="c1t"></h3><p data-t="c1p"></p></div>
+        <div class="card"><h3 data-t="c2t"></h3><p data-t="c2p"></p></div>
+        <div class="card"><h3 data-t="c3t"></h3><p data-t="c3p"></p></div>
+        <div class="card"><h3 data-t="c4t"></h3><p data-t="c4p"></p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-t="h_mobile"></h2>
+      <div class="grid">
+        <div class="card"><h3 data-t="m1t"></h3><p data-t="m1p"></p></div>
+        <div class="card"><h3 data-t="m2t"></h3><p data-t="m2p"></p></div>
+        <div class="card"><h3 data-t="m3t"></h3><p data-t="m3p"></p></div>
+      </div>
+    </section>
+
+    <section id="beta">
+      <h2 data-t="h_join"></h2>
+      <ol class="steps">
+        <li><div><strong data-t="s1t"></strong><span data-t="s1p"></span></div></li>
+        <li><div><strong data-t="s2t"></strong><span data-t="s2p"></span></div></li>
+        <li><div><strong data-t="s3t"></strong><span data-t="s3p"></span></div></li>
+      </ol>
+    </section>
+
+    <section class="cta2">
+      <h2 data-t="h_last"></h2>
+      <p data-t="last_p"></p>
+      <a class="btn join" href="#beta" data-t="cta"></a>
+    </section>
+  </main>
+
+  <footer>
+    <div><a href="privacidad.html" data-t="priv">Privacitat</a></div>
+    <div data-t="legal"></div>
+    <div data-t="contact"></div>
+  </footer>
+</div>
+
+<script>
+// Enlace del grupo de probadores de Google Groups. Mientras esté vacío, los botones muestran "muy pronto".
+var GRUPO_URL = "";
+var CONTACTO = "";
+var T = {
+ ca:{eyebrow:"Beta tancada · Android",h1:"Hoquei patins al teu mòbil",lead:"Rink Hockey 3D és un joc d'hoquei patins en 3D pensat per a mòbil: partits amb les regles de debò, porters, tirs i controls fets per al polze.",cta:"Apunta't a la beta",note:"Gratuïta. Per ara, només Android.",
+  h_what:"Què hi trobaràs",c1t:"Partit ràpid",c1p:"Quatre jugadors per equip i porter, amb faltes, targetes blaves, lliures directes i penals.",c2t:"Pràctica lliure",c2p:"Pista oberta per treballar la conducció, el tir i el regat sense pressió.",c3t:"Tutorial",c3p:"Lliçons curtes, des de patinar fins a l'eslàlom amb cons, amb controls adaptats al mòbil.",c4t:"Penals i faltes",c4p:"Llança i atura penals i lliures directes contra un porter que reacciona.",
+  h_mobile:"Fet per al mòbil",m1t:"Mode Simple",m1p:"Joystick a l'esquerra i els botons justos a la dreta per començar de seguida.",m2t:"Mode Avançat",m2p:"Passada elevada, regat, picar i bloqueig per a qui vol el control complet.",m3t:"Per a esquerrans",m3p:"Pots invertir la disposició dels controls i ajustar-ne la mida.",
+  h_join:"Com entrar a la beta",s1t:"Uneix-te al grup",s1p:"Entra al grup de provadors amb el compte de Google que fas servir al mòbil.",s2t:"Accepta la prova",s2p:"Obre l'enllaç de prova que et donarem i accepta ser provador.",s3t:"Descarrega el joc",s3p:"Instal·la'l des de Google Play. Pot trigar una mica a aparèixer després d'unir-te al grup.",
+  h_last:"Vols provar-lo abans que ningú?",last_p:"Les places de la beta són limitades al principi.",
+  legal:"Joc independent, amb equips i noms inventats. No està afiliat a cap federació, lliga ni club.",contact:"Contacte:",priv:"Política de privacitat",soon:"Molt aviat",ctaSoon:"Molt aviat"},
+ es:{eyebrow:"Beta cerrada · Android",h1:"Hockey patines en tu móvil",lead:"Rink Hockey 3D es un juego de hockey patines en 3D pensado para móvil: partidos con las reglas de verdad, porteros, tiros y controles hechos para el pulgar.",cta:"Apúntate a la beta",note:"Gratis. Por ahora, solo Android.",
+  h_what:"Qué vas a encontrar",c1t:"Partido rápido",c1p:"Cuatro jugadores por equipo y portero, con faltas, tarjetas azules, libres directos y penaltis.",c2t:"Práctica libre",c2p:"Pista abierta para trabajar la conducción, el tiro y el regate sin presión.",c3t:"Tutorial",c3p:"Lecciones cortas, desde patinar hasta el slalom con conos, con controles adaptados al móvil.",c4t:"Penaltis y faltas",c4p:"Lanza y para penaltis y libres directos contra un portero que reacciona.",
+  h_mobile:"Hecho para el móvil",m1t:"Modo Simple",m1p:"Joystick a la izquierda y los botones justos a la derecha para empezar enseguida.",m2t:"Modo Avanzado",m2p:"Pase elevado, regate, picar y bloqueo para quien quiere el control completo.",m3t:"Para zurdos",m3p:"Puedes invertir la disposición de los controles y ajustar su tamaño.",
+  h_join:"Cómo entrar en la beta",s1t:"Únete al grupo",s1p:"Entra en el grupo de probadores con la cuenta de Google que usas en el móvil.",s2t:"Acepta la prueba",s2p:"Abre el enlace de prueba que te daremos y acepta ser probador.",s3t:"Descarga el juego",s3p:"Instálalo desde Google Play. Puede tardar un poco en aparecer tras unirte al grupo.",
+  h_last:"¿Quieres probarlo antes que nadie?",last_p:"Las plazas de la beta son limitadas al principio.",
+  legal:"Juego independiente, con equipos y nombres inventados. No está afiliado a ninguna federación, liga ni club.",contact:"Contacto:",priv:"Política de privacidad",soon:"Muy pronto",ctaSoon:"Muy pronto"},
+ pt:{eyebrow:"Beta fechada · Android",h1:"Hóquei em patins no teu telemóvel",lead:"Rink Hockey 3D é um jogo de hóquei em patins em 3D pensado para telemóvel: jogos com as regras a sério, guarda-redes, remates e controlos feitos para o polegar.",cta:"Inscreve-te na beta",note:"Grátis. Por agora, só Android.",
+  h_what:"O que vais encontrar",c1t:"Jogo rápido",c1p:"Quatro jogadores por equipa e guarda-redes, com faltas, cartões azuis, livres diretos e penáltis.",c2t:"Prática livre",c2p:"Pista aberta para treinar condução, remate e drible sem pressão.",c3t:"Tutorial",c3p:"Lições curtas, de patinar até ao slalom com cones, com controlos adaptados ao telemóvel.",c4t:"Penáltis e faltas",c4p:"Marca e defende penáltis e livres diretos contra um guarda-redes que reage.",
+  h_mobile:"Feito para o telemóvel",m1t:"Modo Simples",m1p:"Joystick à esquerda e os botões certos à direita para começar logo.",m2t:"Modo Avançado",m2p:"Passe elevado, drible, picar e bloqueio para quem quer o controlo total.",m3t:"Para esquerdinos",m3p:"Podes inverter a disposição dos controlos e ajustar o tamanho.",
+  h_join:"Como entrar na beta",s1t:"Junta-te ao grupo",s1p:"Entra no grupo de testadores com a conta Google que usas no telemóvel.",s2t:"Aceita o teste",s2p:"Abre a ligação de teste que te daremos e aceita ser testador.",s3t:"Descarrega o jogo",s3p:"Instala-o a partir do Google Play. Pode demorar a aparecer depois de entrares no grupo.",
+  h_last:"Queres experimentar antes de todos?",last_p:"As vagas da beta são limitadas no início.",
+  legal:"Jogo independente, com equipas e nomes inventados. Não está afiliado a nenhuma federação, liga ou clube.",contact:"Contacto:",priv:"Política de privacidade",soon:"Em breve",ctaSoon:"Em breve"},
+ en:{eyebrow:"Closed beta · Android",h1:"Roller hockey on your phone",lead:"Rink Hockey 3D is a 3D roller hockey game made for mobile: matches with real rules, goalkeepers, shots and controls built for your thumbs.",cta:"Join the beta",note:"Free. Android only for now.",
+  h_what:"What you'll find",c1t:"Quick match",c1p:"Four skaters a side plus a goalkeeper, with fouls, blue cards, direct free hits and penalties.",c2t:"Free practice",c2p:"An open rink to work on dribbling, shooting and moves with no pressure.",c3t:"Tutorial",c3p:"Short lessons, from skating to a cone slalom, with controls adapted to mobile.",c4t:"Penalties and free hits",c4p:"Take and save penalties and direct free hits against a goalkeeper that reacts.",
+  h_mobile:"Built for mobile",m1t:"Simple mode",m1p:"Joystick on the left and just the right buttons on the right, so you can start at once.",m2t:"Advanced mode",m2p:"Lob pass, dribble, bounce and block for anyone who wants full control.",m3t:"Left-handed layout",m3p:"Mirror the controls and change their size.",
+  h_join:"How to get into the beta",s1t:"Join the group",s1p:"Join the testers group with the Google account you use on your phone.",s2t:"Accept the test",s2p:"Open the test link we'll send you and accept to become a tester.",s3t:"Download the game",s3p:"Install it from Google Play. It can take a while to show up after you join the group.",
+  h_last:"Want to try it before anyone else?",last_p:"Beta places are limited at first.",
+  legal:"Independent game with invented teams and names. Not affiliated with any federation, league or club.",contact:"Contact:",priv:"Privacy policy",soon:"Coming soon",ctaSoon:"Coming soon"}
+};
+function setLang(l){
+  var d=T[l]||T.ca;
+  try{localStorage.setItem("rh3d-lang",l)}catch(e){}
+  document.documentElement.lang=l;
+  document.querySelectorAll("[data-t]").forEach(function(el){var k=el.getAttribute("data-t");if(d[k]!=null)el.textContent=d[k]});
+  document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
+  document.querySelectorAll("a.join").forEach(function(a){
+    if(GRUPO_URL){a.href=GRUPO_URL;a.target="_blank";a.rel="noopener";a.removeAttribute("aria-disabled");a.textContent=d.cta}
+    else{a.setAttribute("aria-disabled","true");a.removeAttribute("href");a.textContent=d.ctaSoon}
+  });
+  var c=document.querySelector('[data-t="contact"]');
+  if(c)c.textContent=CONTACTO?(d.contact+" "+CONTACTO):"";
+}
+document.getElementById("lang").addEventListener("click",function(e){var b=e.target.closest("button");if(b)setLang(b.dataset.l)});
+var l0="ca";try{l0=localStorage.getItem("rh3d-lang")||""}catch(e){}
+if(!T[l0]){var n=(navigator.language||"ca").slice(0,2);l0=T[n]?n:"en"}
+setLang(l0);
+</script>
+</body></html>
